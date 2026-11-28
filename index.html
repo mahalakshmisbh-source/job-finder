@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Job Finder</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2430;--mute:#697084;--line:#e6e2d8;--brand:#1f5fbf;--ok:#1f8a5b;--warn:#b7791f;--soft:#eaf1fc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c2029;--ink:#eceff5;--mute:#9aa3b5;--line:#2c3240;--brand:#6ea3ff;--ok:#4fcf9a;--warn:#e7b04a;--soft:#222c42}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{background:var(--soft);color:var(--brand);border-radius:99px;padding:3px 10px;font-size:12.5px}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 8px;font-size:15px;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.tools{display:flex;gap:8px;margin:6px 0 12px}
+.tools input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px}
+.tools select,.tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card.done{opacity:.55}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.t{font-weight:700;font-size:16.5px;margin:0}
+.co{color:var(--mute);font-size:14px;margin:2px 0 0}
+.fit{flex:none;text-align:center;border-radius:10px;padding:4px 8px;font-weight:700;font-size:15px;background:var(--soft);color:var(--brand)}
+.fit small{display:block;font-weight:400;font-size:10.5px;color:var(--mute)}
+.fit.hi{background:rgba(31,138,91,.14);color:var(--ok)}
+.fit.lo{background:rgba(183,121,31,.14);color:var(--warn)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--mute);margin:10px 0}
+.why{font-size:14px;margin:0 0 10px}
+.note{font-size:12.5px;color:var(--warn);margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+a.apply{background:var(--brand);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px}
+button.mark{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer}
+textarea.cm{width:100%;box-sizing:border-box;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-size:14px;background:transparent;color:var(--ink);min-height:64px}
+.cmrow{display:flex;gap:8px;margin-top:8px}
+.cmnote{font-size:13px;margin:8px 0 0;color:var(--mute)}
+.ver{font-size:12px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.foot{color:var(--mute);font-size:12.5px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.badge{font-size:11.5px;border-radius:6px;padding:1px 6px;background:rgba(183,121,31,.15);color:var(--warn)}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e5fbf">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="wrap">
+  <h1>My Job Finder</h1>
+  <p class="sub">Mahalakshmi · Content, AI workflows and marketing · Remote from India</p>
+  <div class="chips" id="chips"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-remote" aria-selected="true">Remote Jobs<small id="n-remote"></small></button>
+    <button class="tab" role="tab" id="tab-freelance" aria-selected="false">Freelance<small id="n-freelance"></small></button>
+  </div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search title or company">
+    <select id="sort" aria-label="Sort"><option value="fit">Best match</option><option value="deadline">Closing soon</option></select>
+    <select id="show" aria-label="Show"><option value="open">Open</option><option value="applied">Applied</option><option value="no">Not applied</option><option value="all">All</option></select>
+    <button id="refresh" title="Reload latest list">↻</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="foot">
+    <div id="stamp"></div>
+    <p>Every link here was opened and had a live Apply button when checked. Match % is my estimate from your resume. Jobs past their closing date hide on their own. Always check the closing date on the job page before you apply.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TODAY = new Date().toISOString().slice(0,10);
+
+// Fallback snapshot (checked 27 Nov 2026). A daily task replaces this through the shared database.
+var SNAPSHOT = {
+  updated: "2026-11-27",
+  remote: [
+    {id:"jg-social-content-mgr", title:"Social Media & Content Manager", company:"AI-powered film studio (via Jobgether)", location:"India · Remote", type:"Full-time", pay:"Not shown", exp:"No years set", fit:88,
+     why:"Social and content strategy, short-form video, audience research and reporting. Matches your calendars, scripts and AI-tool work.", url:"https://jobs.lever.co/jobgether/882ebd0a-b6fa-45bd-af44-fcdb056a3232", via:"Lever", verified:"2026-11-27"},
+    {id:"jivpad-cmm", title:"Content Marketing Manager", company:"Jivpad (AI communication platform)", location:"Worldwide · Remote", type:"Full-time", pay:"Not listed", exp:"2+ years", fit:85,
+     why:"Owns content strategy and brand voice at a pre-launch AI startup. You fit the experience and the AI angle.", url:"https://himalayas.app/companies/jivpad/jobs/content-marketing-manager", via:"Himalayas", deadline:"2026-12-11", verified:"2026-11-27", note:"Himalayas may ask you to sign up first."},
+    {id:"sprinto-senior-cm", title:"Senior Content Marketer", company:"Sprinto (compliance automation)", location:"Bengaluru · Remote", type:"Full-time", pay:"Not shown", exp:"5–8 years", fit:72,
+     why:"Technical compliance content. Your 3.5 years in AML/KYC compliance plus content work is a real edge here. Experience ask is higher than yours.", url:"https://jobs.lever.co/Sprinto/99f385d5-5bc0-49b5-8f63-aea62f423c89", via:"Lever", verified:"2026-11-27"},
+    {id:"jg-brand-content-mgr", title:"Brand & Content Marketing Manager", company:"Hospitality tech company (via Jobgether)", location:"India · Remote", type:"Full-time", pay:"Not shown", exp:"5–8 years B2B", fit:70,
+     why:"Brand strategy, content production and integrated campaigns for B2B SaaS. A stretch on years, good on skills.", url:"https://jobs.lever.co/jobgether/14b6c73a-39ca-4e57-bac5-7fd8af5ee4c4", via:"Lever", verified:"2026-11-27"},
+    {id:"tripleten-global-cm", title:"Senior Global Content Manager (B2B)", company:"TripleTen", location:"Worldwide · Remote", type:"Full-time", pay:"$48K–$60K a year", exp:"6+ years", fit:68,
+     why:"B2B content for technical and enterprise audiences, paid in dollars. A stretch on years.", url:"https://himalayas.app/companies/tripleten/jobs/senior-global-content-manager-b2b-5485389329", via:"Himalayas", deadline:"2026-12-08", verified:"2026-11-27", note:"Closes 8 Dec. Himalayas may ask you to sign up first."},
+    {id:"jg-ugc-strategist", title:"Content Strategist / UGC Engineer", company:"Consumer apps studio (via Jobgether)", location:"India · Remote", type:"Full-time", pay:"€35K–€50K a year + bonus", exp:"No experience needed", fit:60,
+     why:"Creator-led short-form video campaigns across TikTok, Instagram and YouTube. Uses your scripting skill, but it is more creator management.", url:"https://jobs.lever.co/jobgether/aab57596-0e89-4fc4-a985-8cb391b1c453", via:"Lever", verified:"2026-11-27"},
+    {id:"sprinto-content-mgr", title:"Manager – Content Marketing", company:"Sprinto (compliance automation)", location:"Bengaluru · Remote", type:"Full-time", pay:"Not shown", exp:"8+ years", fit:55,
+     why:"ABM and demand content, executive thought leadership. A big stretch on years. Apply only if you want to aim high.", url:"https://jobs.lever.co/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6", via:"Lever", verified:"2026-11-27"},
+    {id:"freshprints-cgs", title:"Content Growth Strategist", company:"Fresh Prints", location:"Worldwide · Remote", type:"Full-time", pay:"Not listed", exp:"4+ years", fit:45,
+     why:"Email and SMS campaigns, flows and A/B tests. Lower match: it is lifecycle marketing, not social or AI content.", url:"https://himalayas.app/companies/freshprintsshop/jobs/content-growth-strategist", via:"Himalayas", deadline:"2026-11-30", verified:"2026-11-27", note:"Closes 30 Nov. Himalayas may ask you to sign up first."}
+  ],
+  freelance: [
+    {id:"jg-ai-writer", title:"English Content Writer (AI-Assisted)", company:"HR tech partner (via Jobgether)", location:"India · Remote", type:"Freelance contract", pay:"From $50 per article", exp:"No years set", fit:90,
+     why:"Edit and fact-check AI-written articles on payroll and compliance, optimise for SEO and GEO. Exactly your AI plus compliance mix.", url:"https://jobs.lever.co/jobgether/8b8851ca-d742-49da-a1f8-6ccf43f82aa8", via:"Lever", verified:"2026-11-27"},
+    {id:"contently-strategist", title:"Content Strategist (Freelance)", company:"Contently", location:"Worldwide · Remote", type:"Contractor, 5–20 hrs a week", pay:"Competitive, not shown", exp:"5+ years", fit:62,
+     why:"Freelance content strategy for brands. A stretch on years, but a strong name for your portfolio.", url:"https://himalayas.app/companies/contently/jobs/content-strategist-freelance", via:"Himalayas", deadline:"2026-12-24", verified:"2026-11-27", note:"Himalayas may ask you to sign up first."},
+    {id:"jg-seo-consultant", title:"SEO Consultant (Freelance)", company:"B2B partner (via Jobgether)", location:"India · Remote", type:"Contract", pay:"Not shown", exp:"5–8 years SEO", fit:50,
+     why:"Organic growth, technical SEO and AI search. Only if you want to lean into SEO and AI search.", url:"https://jobs.lever.co/jobgether/90106708-8687-44ad-bcee-7d0fca9ff729", via:"Lever", verified:"2026-11-27"}
+  ]
+};
+
+var data = SNAPSHOT, tab = "remote", applied = {}, notapp = {}, editing = null;
+try { applied = JSON.parse(localStorage.getItem("applied") || "{}") || {}; } catch(e){ applied = {}; }
+try { notapp = JSON.parse(localStorage.getItem("notapplied") || "{}") || {}; } catch(e){ notapp = {}; }
+function saveApplied(){ try{ localStorage.setItem("applied", JSON.stringify(applied)); localStorage.setItem("notapplied", JSON.stringify(notapp)); }catch(e){} }
+function handled(j){ return !!(applied[j.id] || notapp[j.id]); }
+
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+function safeUrl(u){ return (typeof u==="string" && u.indexOf("https://")===0) ? u : null; }
+function fmtDate(iso){ try{ return new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"}); }catch(e){ return iso; } }
+function live(list){ return (list||[]).filter(function(j){ return safeUrl(j.url) && (!j.deadline || j.deadline >= TODAY); }); }
+
+["Content strategy","AI workflows","Social media copy","Meta & Google ads copy","B2B tech","Compliance background","HubSpot","n8n","Claude / GPT","7 yrs total"].forEach(function(t){ $("chips").appendChild(el("span","chip",t)); });
+
+function render(){
+  var rem = live(data.remote), fre = live(data.freelance);
+  $("n-remote").textContent = rem.filter(function(j){return !handled(j);}).length + " open";
+  $("n-freelance").textContent = fre.filter(function(j){return !handled(j);}).length + " open";
+  var list = tab==="remote" ? rem : fre;
+  var sh = $("show").value;
+  list = list.filter(function(j){ return sh==="all" || (sh==="open" && !handled(j)) || (sh==="applied" && applied[j.id]) || (sh==="no" && notapp[j.id]); });
+  var q = $("q").value.trim().toLowerCase();
+  if(q) list = list.filter(function(j){ return (j.title+" "+j.company).toLowerCase().indexOf(q)>-1; });
+  var s = $("sort").value;
+  list = list.slice().sort(function(a,b){
+    if(s==="deadline"){ return (a.deadline||"9999").localeCompare(b.deadline||"9999"); }
+    return (b.fit||0)-(a.fit||0);
+  });
+  var box = $("list"); box.textContent = "";
+  if(!list.length){ box.appendChild(el("div","empty","Nothing to show here right now.")); }
+  list.forEach(function(j){
+    var c = el("div","card"+(handled(j)?" done":""));
+    var top = el("div","top"), left = el("div");
+    left.appendChild(el("p","t",j.title));
+    left.appendChild(el("p","co",j.company));
+    var f = el("div","fit"+(j.fit>=80?" hi":(j.fit<60?" lo":"")), (j.fit||0)+"%");
+    f.appendChild(el("small",null,"match"));
+    top.appendChild(left); top.appendChild(f); c.appendChild(top);
+
+    var meta = el("div","meta");
+    [j.location, j.type, j.pay, j.exp].forEach(function(x){ if(x) meta.appendChild(el("span",null,x)); });
+    c.appendChild(meta);
+    if(j.why) c.appendChild(el("p","why",j.why));
+    if(j.deadline){ var d = el("p","note","Closes " + fmtDate(j.deadline)); c.appendChild(d); }
+    var nt = (j.via==="Himalayas") ? "This is the Himalayas job page. Its Apply button asks for a free Himalayas sign-up first, then goes to the job." : j.note;
+    if(nt) c.appendChild(el("p","note",nt));
+
+    var row = el("div","row");
+    var a = document.createElement("a"); a.className="apply"; a.textContent="Apply"; a.href=safeUrl(j.url); a.target="_blank"; a.rel="noopener noreferrer"; row.appendChild(a);
+    var b = el("button","mark", applied[j.id] ? "Applied ✓" : "Mark applied");
+    b.addEventListener("click", function(){ if(applied[j.id]) delete applied[j.id]; else { applied[j.id]=TODAY; delete notapp[j.id]; } editing=null; saveApplied(); render(); });
+    row.appendChild(b);
+    var nb = el("button","mark", notapp[j.id] ? "Not applied ✓" : "Not applied");
+    nb.addEventListener("click", function(){ editing = (editing===j.id) ? null : j.id; render(); });
+    row.appendChild(nb);
+    row.appendChild(el("span","ver","Checked " + fmtDate(j.verified||data.updated) + " · " + (j.via||"")));
+    c.appendChild(row);
+    if(notapp[j.id] && editing!==j.id){ c.appendChild(el("p","cmnote","Why not applied: " + (notapp[j.id].note || "(no comment)"))); }
+    if(editing===j.id){
+      var ta = el("textarea","cm"); ta.placeholder = "Why have you not applied? (type a comment)"; ta.maxLength = 500;
+      ta.value = notapp[j.id] ? (notapp[j.id].note||"") : "";
+      c.appendChild(ta);
+      var cr = el("div","cmrow");
+      var sv = el("button","mark","Save");
+      sv.addEventListener("click", function(){ notapp[j.id] = {note: ta.value.trim(), d: TODAY}; delete applied[j.id]; editing=null; saveApplied(); render(); });
+      var cl = el("button","mark","Cancel");
+      cl.addEventListener("click", function(){ editing=null; render(); });
+      cr.appendChild(sv); cr.appendChild(cl);
+      if(notapp[j.id]){ var un = el("button","mark","Remove"); un.addEventListener("click", function(){ delete notapp[j.id]; editing=null; saveApplied(); render(); }); cr.appendChild(un); }
+      c.appendChild(cr);
+    }
+    box.appendChild(c);
+  });
+  $("stamp").textContent = "List last updated " + fmtDate(data.updated) + " " + new Date(data.updated+"T00:00:00").getFullYear() + ".";
+}
+
+function setTab(t){
+  tab = t;
+  $("tab-remote").setAttribute("aria-selected", t==="remote");
+  $("tab-freelance").setAttribute("aria-selected", t==="freelance");
+  try{ history.replaceState(null,"","#"+t); }catch(e){}
+  render();
+}
+$("tab-remote").addEventListener("click", function(){ setTab("remote"); });
+$("tab-freelance").addEventListener("click", function(){ setTab("freelance"); });
+$("q").addEventListener("input", render);
+$("sort").addEventListener("change", render);
+$("show").addEventListener("change", render);
+window.addEventListener("hashchange", function(){ var h=location.hash.replace("#",""); if(h==="remote"||h==="freelance") setTab(h); });
+
+function loadFeed(){
+  fetch("jobs.json?t="+Date.now(), {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(v){
+    if(v && (v.remote || v.freelance)){ data = { updated: v.updated || SNAPSHOT.updated, remote: v.remote || [], freelance: v.freelance || [] }; render(); }
+  }).catch(function(){});
+}
+$("refresh").addEventListener("click", loadFeed);
+
+var h = location.hash.replace("#","");
+if(h==="freelance") setTab("freelance"); else render();
+
+loadFeed();
+if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
+})();
+</script>
+</body>
+</html>
