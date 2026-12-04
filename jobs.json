@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "remote": [
     {
       "company": "Puffy (e-commerce)",
@@ -32,21 +32,6 @@
       "why": "Owns content strategy, social, reels and AI content workflows across three brands. Matches your calendars, scripts and AI tools closely."
     },
     {
-      "company": "PriceLabs",
-      "exp": "4+ years",
-      "fit": 84,
-      "id": "pricelabs-content-strategist",
-      "location": "Remote, India",
-      "note": "Open only to people living in India. Posted 20 Aug 2026.",
-      "pay": "Not listed",
-      "title": "Content Strategist (AI-Native)",
-      "type": "Full-time",
-      "url": "https://apply.workable.com/pricelabs/j/6A0F6783F4/apply",
-      "verified": "2026-12-03",
-      "via": "Workable",
-      "why": "AI-native content and SEO role that matches your content strategy and AI workflow skills."
-    },
-    {
       "company": "AI-powered film studio (via Jobgether)",
       "exp": "No years set",
       "fit": 88,
@@ -56,7 +41,7 @@
       "title": "Social Media & Content Manager",
       "type": "Full-time",
       "url": "https://jobs.lever.co/jobgether/882ebd0a-b6fa-45bd-af44-fcdb056a3232",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "Social and content strategy, short-form video, audience research and reporting. Matches your calendars, scripts and AI-tool work."
     },
@@ -87,7 +72,7 @@
       "title": "Content Marketing Manager",
       "type": "Full-time",
       "url": "https://himalayas.app/companies/jivpad/jobs/content-marketing-manager",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Himalayas",
       "why": "Owns content strategy and brand voice at a pre-launch AI startup. You fit the experience and the AI angle."
     },
@@ -107,6 +92,36 @@
       "why": "Builds an AI community, owns the editorial calendar and grows LinkedIn and newsletter audiences. Fits your content plus AI work."
     },
     {
+      "company": "SCIGON",
+      "exp": "Not shown",
+      "fit": 80,
+      "id": "li-scigon-content-mgr",
+      "location": "India (Remote)",
+      "note": "Posted about 16 hours ago. Over 100 clicked apply, so apply early.",
+      "pay": "Not shown",
+      "title": "Content Manager",
+      "type": "Full-time",
+      "url": "https://www.linkedin.com/jobs/view/4497672254/",
+      "verified": "2026-12-03",
+      "via": "LinkedIn",
+      "why": "Own LinkedIn and social content, executive posts and a content calendar for a US audience, which matches her B2B content work."
+    },
+    {
+      "company": "The Social Blink",
+      "exp": "2 years",
+      "fit": 76,
+      "id": "li-socialblink-smm",
+      "location": "India · Remote",
+      "note": "Posted 21 hours ago. LinkedIn Easy Apply. Works Monday to Saturday, 11am to 8pm. Small agency, 2-10 people.",
+      "pay": "Not shown",
+      "title": "Social Media Manager",
+      "type": "Full-time",
+      "url": "https://www.linkedin.com/jobs/view/4495452927/",
+      "verified": "2026-12-04",
+      "via": "LinkedIn",
+      "why": "Plans content calendars, writes hooks and reel scripts, and leads a small team for founder and creator accounts. Matches your social and script skills."
+    },
+    {
       "company": "Sprinto (compliance automation)",
       "exp": "5–8 years",
       "fit": 72,
@@ -116,7 +131,7 @@
       "title": "Senior Content Marketer",
       "type": "Full-time",
       "url": "https://jobs.lever.co/Sprinto/99f385d5-5bc0-49b5-8f63-aea62f423c89",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "Technical compliance content. Your 3.5 years in AML/KYC compliance plus content work is a real edge here. Experience ask is higher than yours."
     },
@@ -145,7 +160,7 @@
       "title": "Brand & Content Marketing Manager",
       "type": "Full-time",
       "url": "https://jobs.lever.co/jobgether/14b6c73a-39ca-4e57-bac5-7fd8af5ee4c4",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "Brand strategy, content production and integrated campaigns for B2B SaaS. A stretch on years, good on skills."
     },
@@ -161,7 +176,7 @@
       "title": "Senior Global Content Manager (B2B)",
       "type": "Full-time",
       "url": "https://himalayas.app/companies/tripleten/jobs/senior-global-content-manager-b2b-5485389329",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Himalayas",
       "why": "B2B content for technical and enterprise audiences, paid in dollars. A stretch on years."
     },
@@ -235,9 +250,24 @@
       "title": "Content Strategist / UGC Engineer",
       "type": "Full-time",
       "url": "https://jobs.lever.co/jobgether/aab57596-0e89-4fc4-a985-8cb391b1c453",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "Creator-led short-form video campaigns across TikTok, Instagram and YouTube. Uses your scripting skill, but it is more creator management."
+    },
+    {
+      "company": "Jobgether (partner company)",
+      "exp": "Senior level",
+      "fit": 58,
+      "id": "li-jobgether-sr-content-brand",
+      "location": "India (Remote)",
+      "note": "Posted 6 days ago. Over 100 applicants.",
+      "pay": "Not shown",
+      "title": "Senior Manager, Content & Brand",
+      "type": "Full-time",
+      "url": "https://www.linkedin.com/jobs/view/4495062967/",
+      "verified": "2026-12-03",
+      "via": "LinkedIn",
+      "why": "Leads content, brand and social with AI and automation, but it is a team-lead role that is a step up from her experience."
     },
     {
       "company": "Sprinto (compliance automation)",
@@ -249,7 +279,7 @@
       "title": "Manager – Content Marketing",
       "type": "Full-time",
       "url": "https://jobs.lever.co/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "ABM and demand content, executive thought leadership. A big stretch on years. Apply only if you want to aim high."
     },
@@ -264,7 +294,7 @@
       "title": "Content Writer (India)",
       "type": "Remote, 20–40 hrs a week, US work hours",
       "url": "https://jobs.lever.co/getwingapp/d0550194-e0f1-4cc9-b253-36de69c90837",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "Blog, social and email content plus publishing schedules. Fits your skills but is more junior than your level."
     },
@@ -282,6 +312,21 @@
       "verified": "2026-11-30",
       "via": "LinkedIn",
       "why": "Leads social and content for US clients and manages writers and video editors. Skills fit, but it asks for more years and agency leadership than you have."
+    },
+    {
+      "company": "Karv Automation",
+      "exp": "5-7 years",
+      "fit": 48,
+      "id": "naukri-karv-seo-perf",
+      "location": "Remote (office in Pune)",
+      "note": "Posted 6 days ago. Wants overseas client experience.",
+      "pay": "Not disclosed",
+      "title": "SEO & Performance Marketing Consultant, Australian Market",
+      "type": "Full-time",
+      "url": "https://www.naukri.com/job-listings-seo-performance-marketing-consultant-australian-market-karv-automation-pune-5-to-7-years-261126028698",
+      "verified": "2026-12-03",
+      "via": "Naukri",
+      "why": "Uses AI tools and ad copy, but needs strong paid ads and SEO tool skills she may not fully have."
     }
   ],
   "freelance": [
@@ -295,7 +340,7 @@
       "title": "English Content Writer (AI-Assisted)",
       "type": "Freelance contract",
       "url": "https://jobs.lever.co/jobgether/8b8851ca-d742-49da-a1f8-6ccf43f82aa8",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Lever",
       "why": "Edit and fact-check AI-written articles on payroll and compliance, optimise for SEO and GEO. Exactly your AI plus compliance mix."
     },
@@ -311,7 +356,7 @@
       "title": "Content Strategist (Freelance)",
       "type": "Contractor, 5–20 hrs a week",
       "url": "https://himalayas.app/companies/contently/jobs/content-strategist-freelance",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "via": "Himalayas",
       "why": "Freelance content strategy for brands. A stretch on years, but a strong name for your portfolio."
     }
